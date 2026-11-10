@@ -1,0 +1,17 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Sistema de DLCs
+build/
+tools/private/
+
+# Python
+__pycache__/
+*.pyc
+
+# Godot: credenciais de exportação (podem ter senhas)
+export_credentials.cfg
+
+# Capturas geradas pelos testes
+tests/out/

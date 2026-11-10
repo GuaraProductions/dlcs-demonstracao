@@ -1,0 +1,9 @@
+{
+	"id": "ilha_do_futuro",
+	"nome": "Ilha do Futuro",
+	"versao": "1.0.0",
+	"jogo_minimo": "9.0.0",
+	"fases": [
+		"res://dlc/ilha_do_futuro/fase_01.tscn"
+	]
+}

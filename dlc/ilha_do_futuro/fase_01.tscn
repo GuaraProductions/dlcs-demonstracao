@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://levels/level.tscn" id="1"]
+
+[node name="Level" instance=ExtResource("1")]
+title = "Ilha do Futuro (exige jogo 9.0.0)"
+background_color = Color(0.0588, 0.2275, 0.2667, 1)

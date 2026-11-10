@@ -1,0 +1,7 @@
+{
+	"id": "labirinto_simples",
+	"nome": "Labirinto Simples",
+	"autor": "Ana",
+	"mapa": "mapa.json",
+	"icone": "icone.png"
+}

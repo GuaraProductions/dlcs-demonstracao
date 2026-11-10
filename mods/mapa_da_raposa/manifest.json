@@ -1,0 +1,7 @@
+{
+	"id": "mapa_da_raposa",
+	"nome": "Raposa do Guará",
+	"autor": "Guará Programador",
+	"mapa": "mapa.json",
+	"icone": "icone.png"
+}

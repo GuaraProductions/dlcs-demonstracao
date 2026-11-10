@@ -1,0 +1,9 @@
+{
+	"id": "ilha_de_gelo",
+	"nome": "Ilha de Gelo",
+	"versao": "1.0.0",
+	"jogo_minimo": "1.2.0",
+	"fases": [
+		"res://dlc/ilha_de_gelo/fase_01.tscn"
+	]
+}

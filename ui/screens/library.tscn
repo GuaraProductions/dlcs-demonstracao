@@ -1,0 +1,257 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/screens/library.gd" id="1"]
+[ext_resource type="Script" path="res://ui/components/cover.gd" id="2"]
+[ext_resource type="Theme" path="res://ui/theme/brand.tres" id="9"]
+
+[node name="Library" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0392, 0.0706, 0.2118, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 37
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 27
+
+[node name="Column" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 11
+
+[node name="Titles" type="VBoxContainer" parent="Margin/Column/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+
+[node name="Title" type="Label" parent="Margin/Column/Header/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "Biblioteca de DLCs"
+
+[node name="DownloadButton" type="Button" parent="Margin/Column/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+text = "Baixar DLC de teste"
+
+[node name="VersionChip" type="PanelContainer" parent="Margin/Column/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ChipDim"
+size_flags_vertical = 8
+
+[node name="Text" type="Label" parent="Margin/Column/Header/VersionChip"]
+layout_mode = 2
+theme_type_variation = &"ChipTextDim"
+text = "Jogo 1.2.0"
+
+[node name="CountChip" type="PanelContainer" parent="Margin/Column/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ChipGodot"
+size_flags_vertical = 8
+
+[node name="Text" type="Label" parent="Margin/Column/Header/CountChip"]
+layout_mode = 2
+theme_type_variation = &"ChipTextGodot"
+text = "0 instalado(s)"
+
+[node name="Body" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 32
+
+[node name="LeftColumn" type="VBoxContainer" parent="Margin/Column/Body"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="ListSubtitle" type="Label" parent="Margin/Column/Body/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Pacotes encontrados"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Column/Body/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Margin/Column/Body/LeftColumn/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 11
+
+[node name="Note" type="Label" parent="Margin/Column/Body/LeftColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Muted"
+text = "Tudo que não passa na verificação é recusado antes de ser montado. O jogo base continua funcionando sem nenhum DLC."
+autowrap_mode = 3
+
+[node name="Detail" type="PanelContainer" parent="Margin/Column/Body"]
+unique_name_in_owner = true
+clip_children = 2
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailColumn" type="VBoxContainer" parent="Margin/Column/Body/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Cover" type="Control" parent="Margin/Column/Body/Detail/DetailColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 113)
+layout_mode = 2
+script = ExtResource("2")
+
+[node name="FileChip" type="PanelContainer" parent="Margin/Column/Body/Detail/DetailColumn/Cover"]
+unique_name_in_owner = true
+layout_mode = 0
+theme_type_variation = &"FileChip"
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 133.3
+offset_bottom = 42.7
+
+[node name="Text" type="Label" parent="Margin/Column/Body/Detail/DetailColumn/Cover/FileChip"]
+layout_mode = 2
+theme_type_variation = &"FileName"
+text = "arquivo.pck"
+
+[node name="DetailMargin" type="MarginContainer" parent="Margin/Column/Body/Detail/DetailColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 27
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 27
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleRow" type="HBoxContainer" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DetailName"
+size_flags_horizontal = 3
+text = "Nome do DLC"
+
+[node name="Version" type="Label" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Version"
+size_flags_vertical = 8
+text = "v1.0.0"
+
+[node name="StepsSubtitle" type="Label" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "O que o jogo fez com este pacote"
+
+[node name="Steps" type="VBoxContainer" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Spacer" type="Control" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AcceptedFooter" type="HBoxContainer" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LevelsText" type="Label" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content/AcceptedFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BodyDim"
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "Fases oferecidas: 1"
+
+[node name="LevelsButton" type="Button" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content/AcceptedFooter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Ver fases"
+
+[node name="RejectionBox" type="PanelContainer" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RejectionBox"
+
+[node name="Texts" type="VBoxContainer" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content/RejectionBox"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="RejectionLabel" type="Label" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content/RejectionBox/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DangerLabel"
+text = "Recusado"
+
+[node name="Reason" type="Label" parent="Margin/Column/Body/Detail/DetailColumn/DetailMargin/Content/RejectionBox/Texts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Body"
+text = "motivo"
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BackButton" type="Button" parent="Margin/Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Voltar"
+
+[node name="Hint" type="Label" parent="Margin/Column/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+size_flags_vertical = 4
+text = "Pasta: ./dlc · user://dlc"
+
+[node name="EmptyLabel" type="Label" parent="Margin/Column/Body/LeftColumn/Scroll/List"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"Lead"
+text = "Nenhum pacote encontrado nas pastas de busca."

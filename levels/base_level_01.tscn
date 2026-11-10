@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://i0bovx3m6h1r"]
+
+[ext_resource type="PackedScene" path="res://levels/level.tscn" id="1"]
+
+[node name="Level" unique_id=646189906 instance=ExtResource("1")]
+title = "Floresta (jogo base)"

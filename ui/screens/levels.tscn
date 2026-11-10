@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cxpn4ccwc11oy"]
+
+[ext_resource type="Script" uid="uid://csgjxxwngqq1g" path="res://ui/screens/levels.gd" id="1"]
+[ext_resource type="Theme" uid="uid://c8581cuvv3c4x" path="res://ui/theme/brand.tres" id="9"]
+
+[node name="Levels" type="Control" unique_id=1728717516]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=662972160]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0392, 0.0706, 0.2118, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=973317025]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 37
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 27
+
+[node name="Column" type="VBoxContainer" parent="Margin" unique_id=870487790]
+layout_mode = 2
+theme_override_constants/separation = 27
+
+[node name="Titles" type="VBoxContainer" parent="Margin/Column" unique_id=561210306]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="Margin/Column/Titles" unique_id=4827233]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Title"
+text = "Escolha uma fase"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Column" unique_id=1673442753]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Groups" type="HFlowContainer" parent="Margin/Column/Scroll" unique_id=1696132756]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 29
+
+[node name="Footer" type="HBoxContainer" parent="Margin/Column" unique_id=1660383331]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BackButton" type="Button" parent="Margin/Column/Footer" unique_id=1456928463]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Voltar"
+
+[node name="Hint" type="Label" parent="Margin/Column/Footer" unique_id=832033650]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Hint"
+text = "As fases dos DLCs vêm do manifest.json, o menu não conhece os arquivos."

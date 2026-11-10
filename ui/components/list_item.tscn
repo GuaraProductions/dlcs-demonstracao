@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/components/list_item.gd" id="1"]
+[ext_resource type="Theme" path="res://ui/theme/brand.tres" id="2"]
+
+[node name="ListItem" type="Button"]
+custom_minimum_size = Vector2(0, 75)
+size_flags_horizontal = 3
+theme = ExtResource("2")
+theme_type_variation = &"ListItem"
+script = ExtResource("1")
+
+[node name="Margin" type="MarginContainer" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 19
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 19
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+mouse_filter = 2
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Dot" type="Panel" parent="Margin/Row"]
+custom_minimum_size = Vector2(12, 12)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"DotDim"
+
+[node name="Texts" type="VBoxContainer" parent="Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="Title" type="Label" parent="Margin/Row/Texts"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ListTitle"
+text = "Titulo"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Subtitle" type="Label" parent="Margin/Row/Texts"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ListSubtitle"
+text = "sub"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Chip" type="PanelContainer" parent="Margin/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"TagDim"
+
+[node name="Caption" type="Label" parent="Margin/Row/Chip"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"TagTextDim"
+text = "Rotulo"

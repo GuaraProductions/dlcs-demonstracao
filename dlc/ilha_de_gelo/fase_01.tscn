@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c8krj7ok3rdcp"]
+
+[ext_resource type="PackedScene" path="res://levels/level.tscn" id="1"]
+[ext_resource type="Script" uid="uid://ckpcaxmdnbict" path="res://dlc/ilha_de_gelo/fase_gelo.gd" id="2"]
+
+[node name="Level" unique_id=1976320198 instance=ExtResource("1")]
+script = ExtResource("2")
+title = "Ilha de Gelo 1"
