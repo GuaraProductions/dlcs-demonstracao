@@ -83,32 +83,3 @@ instalados e DLCs recusados (bloqueados). O botão "Baixar DLC de teste" usa a U
 3. Zips de jogadores: coloque em `user://pacotes/` (ou aponte `GUARA_PACOTES_DIR`).
 4. No editor, as pastas `dlc/<id>/` aparecem como instaladas direto do projeto (modo de
    desenvolvimento). Para testar o caminho real (pacote assinado), use o jogo exportado.
-
-## O que o teste automático cobre
-
-- DLC assinado é instalado, e a cena e o script que moram no pacote rodam.
-- DLC com `jogo_minimo` maior que a versão do jogo é recusado.
-- Pacote adulterado (um byte trocado) e pacote sem `.sig` são recusados **antes** de serem montados.
-- As settings `guara_dlc/*` e `application/config/version` mudam o comportamento (limites do zip, versão, assinatura).
-- Zips de jogadores: o válido é aceito; `.gd` dentro do zip, caminhos com `..` e `\`, PNG com
-  cabeçalho gigante, id inválido, mapa com caractere inválido, zip sem manifesto e arquivo que
-  não é zip são recusados.
-
-## Resultados já verificados
-
-Rodado com a Godot 4.5 (não há editor 4.7 nesta máquina): os 25 testes passaram.
-Confirmado nesse teste:
-
-- O `manifest.json` entra no pacote do DLC quando o preset tem `include_filter = "dlc/<id>/*"`
-  (ele não é recurso da Godot).
-- A chave `.pub` só entra no jogo base com `include_filter = "*.pub"`.
-- O script do DLC herda `res://levels/level.gd` do jogo base, e a cópia do jogo base vence
-  (`replace_files = false`).
-
-## Ainda precisa de teste manual
-
-- **Web:** exportar com o renderer Compatibility, servir `build/dlc/ilha_de_gelo.pck` (+ `.sig`)
-  junto do `index.html` e usar o botão "Baixar 'ilha_de_gelo'" do menu. Confirma que
-  `HTTPRequest` com `download_file` grava em `user://` e que `load_resource_pack()` monta de lá.
-  Teste também em janela anônima, onde o armazenamento pode não persistir.
-- **Godot 4.7:** o projeto é 4.7 e o teste automático só rodou na 4.5.
